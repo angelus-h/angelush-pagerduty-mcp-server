@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "pagerduty": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/home/<USERNAME>/repos/pagerduty-mcp-server",
+        "run",
+        "python",
+        "main.py"
+      ],
+      "env": {
+        "PAGERDUTY_API_TOKEN": "${PAGERDUTY_API_TOKEN}",
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}
