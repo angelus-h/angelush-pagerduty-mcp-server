@@ -95,15 +95,15 @@ def format_alert(alert: Dict[str, Any]) -> Dict[str, Any]:
 
 def format_oncall(oncall: Dict[str, Any]) -> Dict[str, Any]:
     """Format on-call information."""
-    user = oncall.get("user", {})
-    escalation_policy = oncall.get("escalation_policy", {})
-    schedule = oncall.get("schedule", {})
+    user = oncall.get("user") or {}
+    escalation_policy = oncall.get("escalation_policy") or {}
+    schedule = oncall.get("schedule") or {}
 
     return {
         "user": user.get("summary", "Unknown"),
         "user_id": user.get("id"),
         "escalation_policy": escalation_policy.get("summary", "Unknown"),
-        "schedule": schedule.get("summary", "Unknown"),
+        "schedule": schedule.get("summary", "N/A") if schedule else "N/A",
         "escalation_level": oncall.get("escalation_level", 1),
         "start": oncall.get("start"),
         "end": oncall.get("end"),

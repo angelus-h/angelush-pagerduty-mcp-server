@@ -115,22 +115,17 @@ class PagerDutyClient:
         endpoint = ENDPOINTS["incidents"]
         params = {"limit": min(limit, 100), "offset": offset}
 
-        # Add filters
+        # Add filters - PagerDuty expects statuses[]=value format
         if statuses:
-            for i, status in enumerate(statuses):
-                params[f"statuses[{i}]"] = status
+            params["statuses[]"] = statuses
         if urgencies:
-            for i, urgency in enumerate(urgencies):
-                params[f"urgencies[{i}]"] = urgency
+            params["urgencies[]"] = urgencies
         if team_ids:
-            for i, team_id in enumerate(team_ids):
-                params[f"team_ids[{i}]"] = team_id
+            params["team_ids[]"] = team_ids
         if user_ids:
-            for i, user_id in enumerate(user_ids):
-                params[f"user_ids[{i}]"] = user_id
+            params["user_ids[]"] = user_ids
         if service_ids:
-            for i, service_id in enumerate(service_ids):
-                params[f"service_ids[{i}]"] = service_id
+            params["service_ids[]"] = service_ids
         if since:
             params["since"] = since
         if until:
@@ -304,11 +299,9 @@ class PagerDutyClient:
         params = {}
 
         if escalation_policy_ids:
-            for i, ep_id in enumerate(escalation_policy_ids):
-                params[f"escalation_policy_ids[{i}]"] = ep_id
+            params["escalation_policy_ids[]"] = escalation_policy_ids
         if user_ids:
-            for i, user_id in enumerate(user_ids):
-                params[f"user_ids[{i}]"] = user_id
+            params["user_ids[]"] = user_ids
 
         data = await self._request("GET", endpoint, params=params)
         return data.get("oncalls", [])
