@@ -8,9 +8,7 @@ import os
 import logging
 from typing import Any, Dict, List, Optional
 
-from mcp.server import Server
-from mcp.server.stdio import stdio_server
-import mcp.types as types
+from mcp.server.fastmcp import FastMCP
 
 from helpers import (
     PagerDutyClient,
@@ -28,7 +26,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Initialize MCP server
-mcp = Server("pagerduty-mcp-server")
+mcp = FastMCP("pagerduty")
 
 # Initialize PagerDuty client (will be set in run_server)
 pd_client: Optional[PagerDutyClient] = None
@@ -399,7 +397,7 @@ def run_server():
 
         # Run server with stdio transport
         logger.info("Starting MCP server with stdio transport...")
-        stdio_server()(mcp)
+        mcp.run()
 
     except Exception as e:
         logger.error(f"Failed to start server: {e}")
