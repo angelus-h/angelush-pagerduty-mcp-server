@@ -29,8 +29,8 @@ Based on exploration of live incident data (see `incident_sample.json`):
 | `title` | string | "ClusterMonitoringErrorBudgetBurnSRE CRITICAL (1)" | **Summary** |
 | `description` | string | Same as title | Part of **Description** |
 | `incident_number` | int | 2914366 | **Description** (reference) |
-| `id` | string | "Q330DL42RDYLIB" | **Labels** (`incident-ID`) |
-| `html_url` | string | https://redhat.pagerduty.com/incidents/... | **Description** (link) |
+| `id` | string | "INCIDENT_ID_EXAMPLE" | **Labels** (`incident-ID`) |
+| `html_url` | string | https://your-company.pagerduty.com/incidents/... | **Description** (link) |
 | `status` | enum | triggered, acknowledged, resolved | Track in Jira |
 | `urgency` | enum | high, low | **Priority** |
 | `created_at` | timestamp | "2026-02-07T12:44:03Z" | **Description** |
@@ -96,7 +96,7 @@ Description:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 **Incident Details:**
-- ID: Q330DL42RDYLIB
+- ID: INCIDENT_ID_EXAMPLE
 - Status: resolved
 - Urgency: high
 - Service: osdstage-maupadhytuned.mztv.s1.devshift.org-hive-cluster
@@ -108,7 +108,7 @@ Description:
 ClusterMonitoringErrorBudgetBurnSRE CRITICAL (1)
 
 **Links:**
-- PagerDuty Incident: https://redhat.pagerduty.com/incidents/Q330DL42RDYLIB
+- PagerDuty Incident: https://your-company.pagerduty.com/incidents/INCIDENT_ID_EXAMPLE
 - Alertmanager: https://console-openshift-console.apps.maupadhytuned.mztv.s1.devshift.org/monitoring/#/alerts
 
 **Alert Details:**
@@ -119,11 +119,11 @@ Client: Alertmanager
 ```
 
 ---
-*This ticket was automatically created from PagerDuty incident Q330DL42RDYLIB*
+*This ticket was automatically created from PagerDuty incident INCIDENT_ID_EXAMPLE*
 
 Priority: High (from PagerDuty urgency: high)
 Component: [TBD - map from service name]
-Labels: pagerduty, incident-Q330DL42RDYLIB, urgency-high, team-platform-sre
+Labels: pagerduty, incident-INCIDENT_ID_EXAMPLE, urgency-high, team-platform-sre
 Assignee: [TBD - map from PagerDuty assignment]
 ```
 
@@ -137,10 +137,10 @@ Assignee: [TBD - map from PagerDuty assignment]
 
 ### Phase 2: Manual Workflow Testing
 1. User receives PagerDuty incident (via Slack notification or PagerDuty web)
-2. User asks Claude: "Create a Jira ticket for PagerDuty incident Q330DL42RDYLIB"
+2. User asks Claude: "Create a Jira ticket for PagerDuty incident INCIDENT_ID_EXAMPLE"
 3. Claude uses:
-   - `get_incident(Q330DL42RDYLIB)` → get full details
-   - `get_incident_alerts(Q330DL42RDYLIB)` → get alert data
+   - `get_incident(INCIDENT_ID_EXAMPLE)` → get full details
+   - `get_incident_alerts(INCIDENT_ID_EXAMPLE)` → get alert data
    - `create_issue()` (Jira) → create ticket with mapped fields
 4. Verify Jira ticket looks correct
 
@@ -235,7 +235,7 @@ Optional:
 ## 🧪 Testing Scenarios
 
 ### Test Case 1: Resolved Incident
-- **Incident:** Q330DL42RDYLIB (ClusterMonitoring)
+- **Incident:** INCIDENT_ID_EXAMPLE (ClusterMonitoring)
 - **Expected:** Jira ticket created with resolved status in description
 - **Validation:** Check all fields populated correctly
 
@@ -289,4 +289,4 @@ Optional:
 ---
 
 **Questions? Feedback?**
-Contact: mgreczi@redhat.com
+Contact: your-email@example.com

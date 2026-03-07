@@ -49,7 +49,7 @@ Built for Red Hat SRE teams to integrate PagerDuty with AI assistants (Claude De
 
 ### **1. Get PagerDuty API Token**
 
-1. Login to PagerDuty: https://redhat.pagerduty.com
+1. Login to PagerDuty: https://your-company.pagerduty.com
 2. User Icon → **My Profile**
 3. **User Settings** → **API Access**
 4. Click **"Create API User Token"**

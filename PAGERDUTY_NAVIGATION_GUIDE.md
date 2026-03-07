@@ -2,7 +2,7 @@
 
 **Készítette:** 2026-03-07
 **Célközönség:** Akik most ismerkednek a PagerDuty-val
-**Red Hat PagerDuty:** https://redhat.pagerduty.com
+**Red Hat PagerDuty:** https://your-company.pagerduty.com
 
 ---
 
@@ -155,7 +155,7 @@ Kedd 9:00 - Szerda 9:00: Jane Smith
 
 ### 📋 Incidents Oldal (Legfontosabb!)
 
-**URL:** https://redhat.pagerduty.com/incidents
+**URL:** https://your-company.pagerduty.com/incidents
 
 **Mit látsz itt?**
 - Összes incident (triggered, acknowledged, resolved)
@@ -195,7 +195,7 @@ Kedd 9:00 - Szerda 9:00: Jane Smith
 
 **Amikor rákattintasz egy incident-re:**
 
-**URL példa:** https://redhat.pagerduty.com/incidents/Q330DL42RDYLIB
+**URL példa:** https://your-company.pagerduty.com/incidents/INCIDENT_ID_EXAMPLE
 
 **Mit látsz?**
 
@@ -470,7 +470,7 @@ Created: [Last 24 hours ▼]
 ```
 
 **Mit tudsz keresni?**
-- Incident ID: `Q330DL42RDYLIB`
+- Incident ID: `INCIDENT_ID_EXAMPLE`
 - Incident Number: `#2914366`
 - Kulcsszó: `KubeAPIServer`
 - Service név: `hypershift`
@@ -489,7 +489,7 @@ Created: [Last 24 hours ▼]
 
 ### On-Call Oldal
 
-**URL:** https://redhat.pagerduty.com/oncall
+**URL:** https://your-company.pagerduty.com/oncall
 
 **Mit látsz?**
 ```
@@ -536,7 +536,7 @@ Your On-Call Schedule:
 ### Példa 1: "Van egy új triggered incident, mit csináljak?"
 
 **Lépések:**
-1. **Menj az Incidents oldalra** → https://redhat.pagerduty.com/incidents
+1. **Menj az Incidents oldalra** → https://your-company.pagerduty.com/incidents
 2. **Kattints a Triggered tab-ra**
 3. **Válassz egy incident-et** → Kattints rá
 4. **Incident részletek oldal megnyílik**
@@ -557,7 +557,7 @@ Your On-Call Schedule:
 ### Példa 2: "Keresek egy múltbeli incident-et"
 
 **Lépések:**
-1. **Incidents oldal** → https://redhat.pagerduty.com/incidents
+1. **Incidents oldal** → https://your-company.pagerduty.com/incidents
 2. **Date Range:** Last 7 days (vagy Custom)
 3. **Status:** All vagy Resolved
 4. **Search box:** Írj kulcsszót
@@ -569,7 +569,7 @@ Your On-Call Schedule:
 ### Példa 3: "Ki van most on-call?"
 
 **Lépések:**
-1. **On-Call oldal** → https://redhat.pagerduty.com/oncall
+1. **On-Call oldal** → https://your-company.pagerduty.com/oncall
 2. **Nézd meg a listát** → Ki van szolgálatban most
 3. **Keress egy konkrét service-re** (Filter by Escalation Policy)
 
@@ -665,7 +665,7 @@ Valamint a **Service** - ha kritikus service-ben van (pl. production), akkor fon
 
 **1. Napi rutin:**
 ```
-1. Nyisd meg: https://redhat.pagerduty.com/incidents
+1. Nyisd meg: https://your-company.pagerduty.com/incidents
 2. Nézd meg a Triggered tab-ot → Van új incident?
 3. Ha igen:
    - Kattints rá → Részletek

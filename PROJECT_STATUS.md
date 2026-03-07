@@ -42,7 +42,7 @@ Test Coverage:
 **Live Data Tested:**
 - 10 incidents analyzed
 - 25 on-call entries retrieved
-- 1 incident fully explored (Q330DL42RDYLIB)
+- 1 incident fully explored (INCIDENT_ID_EXAMPLE)
 - All Red Hat PagerDuty production data
 
 ---
@@ -173,13 +173,13 @@ list_incidents(urgency='high', limit=10)
 ### Example 2: Investigate Specific Incident
 
 **User Command:**
-> "Show me details for PagerDuty incident Q330DL42RDYLIB"
+> "Show me details for PagerDuty incident INCIDENT_ID_EXAMPLE"
 
 **MCP Tool Calls:**
 ```python
-get_incident('Q330DL42RDYLIB')
-get_incident_alerts('Q330DL42RDYLIB')
-get_incident_timeline('Q330DL42RDYLIB')
+get_incident('INCIDENT_ID_EXAMPLE')
+get_incident_alerts('INCIDENT_ID_EXAMPLE')
+get_incident_timeline('INCIDENT_ID_EXAMPLE')
 ```
 
 **Response:**
@@ -335,7 +335,7 @@ Jira ticket created with:
 
 ## 📞 Support
 
-**Developer:** Miklos Greczi (mgreczi@redhat.com)
+**Developer:** Miklos Greczi (your-email@example.com)
 **Team:** Platform SRE
 **Documentation:** See README.md and PAGERDUTY_TO_JIRA_INTEGRATION.md
 **Issues:** Use git repository issue tracker (when public)

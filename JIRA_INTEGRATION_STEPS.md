@@ -29,7 +29,7 @@ PagerDuty Incident (triggered/acknowledged)
 
 ```
 1. User látja a PagerDuty incident-et
-2. User kéri Claude-ot: "Create Jira ticket for incident Q330DL42RDYLIB"
+2. User kéri Claude-ot: "Create Jira ticket for incident INCIDENT_ID_EXAMPLE"
 3. Claude:
    a) Lekéri PagerDuty adatokat (get_incident)
    b) Formázza a Jira description-t
@@ -51,7 +51,7 @@ PagerDuty Incident (triggered/acknowledged)
 ### Option B: Semi-Automated (MCP Tool)
 
 ```
-1. User kéri: "Create Jira from PagerDuty Q330DL42RDYLIB"
+1. User kéri: "Create Jira from PagerDuty INCIDENT_ID_EXAMPLE"
 2. Új MCP tool fut: create_jira_from_pagerduty()
 3. Ez a tool:
    a) get_incident(incident_id)
@@ -103,11 +103,11 @@ PagerDuty Incident (triggered/acknowledged)
 
 ```python
 # 1.1 Alapadatok lekérése
-incident = await get_incident("Q330DL42RDYLIB")
+incident = await get_incident("INCIDENT_ID_EXAMPLE")
 
 # Visszaadja:
 {
-  "id": "Q330DL42RDYLIB",
+  "id": "INCIDENT_ID_EXAMPLE",
   "incident_number": 2914366,
   "title": "ClusterMonitoringErrorBudgetBurnSRE CRITICAL (1)",
   "description": "ClusterMonitoringErrorBudgetBurnSRE CRITICAL (1)",
@@ -120,7 +120,7 @@ incident = await get_incident("Q330DL42RDYLIB")
   "teams": [
     {"summary": "Platform SRE - Non-actionable"}
   ],
-  "html_url": "https://redhat.pagerduty.com/incidents/Q330DL42RDYLIB",
+  "html_url": "https://your-company.pagerduty.com/incidents/INCIDENT_ID_EXAMPLE",
   "created_at": "2026-02-07T12:44:03Z",
   ...
 }
@@ -128,7 +128,7 @@ incident = await get_incident("Q330DL42RDYLIB")
 
 ```python
 # 1.2 Alert részletek lekérése
-alerts = await get_incident_alerts("Q330DL42RDYLIB")
+alerts = await get_incident_alerts("INCIDENT_ID_EXAMPLE")
 
 # Visszaadja:
 [
@@ -149,7 +149,7 @@ alerts = await get_incident_alerts("Q330DL42RDYLIB")
 
 ```python
 # 1.3 Timeline lekérése (opcionális)
-timeline = await get_incident_timeline("Q330DL42RDYLIB")
+timeline = await get_incident_timeline("INCIDENT_ID_EXAMPLE")
 
 # Visszaadja:
 [
@@ -327,7 +327,7 @@ jira_ticket = await jira.create_issue(
 # Visszaadja:
 {
   "key": "KFLUXINFRA-1234",
-  "self": "https://issues.redhat.com/rest/api/2/issue/123456",
+  "self": "https://your-jira-instance.com/rest/api/2/issue/123456",
   "fields": { ... }
 }
 ```
@@ -428,8 +428,8 @@ assignee = None
 **B) Email → Jira username mapping**
 ```python
 EMAIL_TO_JIRA = {
-    "mgreczi@redhat.com": "mgreczi",
-    "john.doe@redhat.com": "jdoe",
+    "your-email@example.com": "mgreczi",
+    "john.doe@your-company.com": "jdoe",
     # ...
 }
 
@@ -506,7 +506,7 @@ async def create_jira_from_pagerduty(
     Create Jira ticket from PagerDuty incident.
 
     Args:
-        incident_id: PagerDuty incident ID (e.g., Q330DL42RDYLIB)
+        incident_id: PagerDuty incident ID (e.g., INCIDENT_ID_EXAMPLE)
         jira_project: Jira project key (default: KFLUXINFRA)
         include_alerts: Include alert details in description
         include_timeline: Include incident timeline in description
@@ -563,7 +563,7 @@ async def create_jira_from_pagerduty(
         return {
             "status": "success",
             "jira_key": jira_result['key'],
-            "jira_url": f"https://issues.redhat.com/browse/{jira_result['key']}",
+            "jira_url": f"https://your-jira-instance.com/browse/{jira_result['key']}",
             "pagerduty_incident_id": incident_id,
             "pagerduty_url": incident['html_url'],
             "summary": summary,
@@ -583,7 +583,7 @@ async def create_jira_from_pagerduty(
 
 ```bash
 # Claude-ban:
-> Create Jira ticket from PagerDuty incident Q330DL42RDYLIB in project KFLUXINFRA
+> Create Jira ticket from PagerDuty incident INCIDENT_ID_EXAMPLE in project KFLUXINFRA
 
 # Ellenőrzés:
 1. Jira ticket létrejött?
@@ -631,7 +631,7 @@ async def create_jira_from_pagerduty(
 5. **Visszaadjuk** a Jira ticket linket
 
 **Első lépés:**
-Manuális teszt - Claude-nak mondjuk: "Create Jira ticket for PagerDuty Q330DL42RDYLIB"
+Manuális teszt - Claude-nak mondjuk: "Create Jira ticket for PagerDuty INCIDENT_ID_EXAMPLE"
 
 **Második lépés:**
 MCP tool - `create_jira_from_pagerduty(incident_id)` egy parancs
