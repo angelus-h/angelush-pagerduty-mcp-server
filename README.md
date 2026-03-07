@@ -30,6 +30,13 @@ Built for Red Hat SRE teams to integrate PagerDuty with AI assistants (Claude De
 - Add investigation notes
 - Secure: Uses From-email header for audit trail
 
+### **🔗 Jira Integration**
+- **Planning Phase:** PagerDuty → Jira automation
+- See [PAGERDUTY_TO_JIRA_INTEGRATION.md](PAGERDUTY_TO_JIRA_INTEGRATION.md) for design
+- Automatically create Jira tickets from PagerDuty incidents
+- Map urgency, service, team, and assignment data
+- Include alert details and timeline in ticket description
+
 ---
 
 ## 🚀 Quick Start
