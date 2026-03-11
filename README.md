@@ -2,7 +2,7 @@
 
 **Model Context Protocol server for PagerDuty incident management**
 
-Built for Red Hat SRE teams to integrate PagerDuty with AI assistants (Claude Desktop, Claude Code) for intelligent incident management and on-call support.
+Integrate PagerDuty with AI assistants (Claude Desktop, Claude Code) for intelligent incident management and on-call support.
 
 ---
 
@@ -29,13 +29,6 @@ Built for Red Hat SRE teams to integrate PagerDuty with AI assistants (Claude De
 - Acknowledge/resolve incidents (requires confirmation)
 - Add investigation notes
 - Secure: Uses From-email header for audit trail
-
-### **🔗 Jira Integration**
-- **Planning Phase:** PagerDuty → Jira automation
-- See [PAGERDUTY_TO_JIRA_INTEGRATION.md](PAGERDUTY_TO_JIRA_INTEGRATION.md) for design
-- Automatically create Jira tickets from PagerDuty incidents
-- Map urgency, service, team, and assignment data
-- Include alert details and timeline in ticket description
 
 ---
 
@@ -66,7 +59,7 @@ uv sync
 
 # Or using pip
 python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+source venv/bin/activate # Windows: venv\Scripts\activate
 pip install -e .
 ```
 
@@ -101,21 +94,21 @@ python main.py
 
 ```json
 {
-  "mcpServers": {
-    "pagerduty": {
-      "command": "uv",
-      "args": [
-        "--directory",
-        "/home/mgreczi/repos/pagerduty-mcp-server",
-        "run",
-        "python",
-        "main.py"
-      ],
-      "env": {
-        "PAGERDUTY_API_TOKEN": "${PAGERDUTY_API_TOKEN}"
-      }
-    }
+ "mcpServers": {
+  "pagerduty": {
+   "command": "uv",
+   "args": [
+    "--directory",
+    "/path/to/pagerduty-mcp-server",
+    "run",
+    "python",
+    "main.py"
+   ],
+   "env": {
+    "PAGERDUTY_API_TOKEN": "${PAGERDUTY_API_TOKEN}"
+   }
   }
+ }
 }
 ```
 
@@ -125,21 +118,21 @@ python main.py
 
 ```json
 {
-  "mcpServers": {
-    "pagerduty": {
-      "command": "uv",
-      "args": [
-        "--directory",
-        "/home/mgreczi/repos/pagerduty-mcp-server",
-        "run",
-        "python",
-        "main.py"
-      ],
-      "env": {
-        "PAGERDUTY_API_TOKEN": "${PAGERDUTY_API_TOKEN}"
-      }
-    }
+ "mcpServers": {
+  "pagerduty": {
+   "command": "uv",
+   "args": [
+    "--directory",
+    "/path/to/pagerduty-mcp-server",
+    "run",
+    "python",
+    "main.py"
+   ],
+   "env": {
+    "PAGERDUTY_API_TOKEN": "${PAGERDUTY_API_TOKEN}"
+   }
   }
+ }
 }
 ```
 
@@ -226,36 +219,23 @@ list_incidents(team_ids=["P5KZERF"], status="acknowledged")
 
 ```
 pagerduty-mcp-server/
-├── main.py                     # Entry point
+├── main.py           # Entry point
 ├── src/
-│   ├── server_mcp.py          # MCP server with 9 tools
-│   └── helpers/
-│       ├── pagerduty_client.py   # Async API client
-│       ├── utils.py              # Formatting utilities
-│       └── constants.py          # API constants
-├── tests/
-├── config_templates/
-├── docs/
+│  ├── server_mcp.py     # MCP server with 9 tools
+│  └── helpers/
+│    ├── pagerduty_client.py  # Async API client
+│    ├── utils.py       # Formatting utilities
+│    └── constants.py     # API constants
 ├── pyproject.toml
+├── uv.lock
 └── README.md
-```
-
-### **Running Tests**
-
-```bash
-uv run pytest
-
-# With coverage
-uv run pytest --cov=src
 ```
 
 ### **Adding New Tools**
 
-Follow the spec-driven development workflow:
-1. Create functional spec in `docs/`
-2. Implement in `src/server_mcp.py`
-3. Add helper functions to `helpers/` if needed
-4. Test with Claude
+1. Implement in `src/server_mcp.py`
+2. Add helper functions to `src/helpers/` if needed
+3. Test with Claude
 
 ---
 
@@ -372,7 +352,7 @@ source ~/.bashrc
 ### **5. Team Status**
 
 ```
-"List all triggered incidents for the Konflux SRE team"
+"List all triggered incidents for my team"
 ```
 
 ---
@@ -383,40 +363,27 @@ source ~/.bashrc
 
 ```
 PagerDuty Incident
-    ↓
+  ↓
 Claude AI (parses alert)
-    ↓
+  ↓
 ServiceNow MCP (create incident)
-    ↓
+  ↓
 Link PagerDuty ↔ ServiceNow
 ```
 
 ---
 
-## 📝 License
-
-MIT License - See [LICENSE](LICENSE) file
-
----
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create feature branch (`git checkout -b feature/new-tool`)
-3. Commit changes (`git commit -m 'Add new tool'`)
-4. Push to branch (`git push origin feature/new-tool`)
-5. Create Pull Request
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
-## 📧 Support
+## 📄 License
 
-- **Internal:** Miklos Greczi (@mgreczi)
-- **Issues:** GitHub Issues (if published)
-- **Slack:** #konflux-infra (Red Hat Internal)
+Apache License 2.0 - see [LICENSE](LICENSE) file.
 
 ---
 
-**Created:** 2026-03-07
-**Version:** 0.1.0
-**Author:** Miklos Greczi (@mgreczi)
+**Last updated:** 2026-03-11
